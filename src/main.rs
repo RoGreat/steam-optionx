@@ -310,7 +310,9 @@ impl eframe::App for EguiApp {
                         if let Some(apps) = &self.apps {
                             update_launch_options(apps, &mut self.all_launch_options);
                             let ct_path = config_vdf_path(localconfig_vdf_path);
-                            self.compat_tools = config_vdf::read_compat_tools(&ct_path.display().to_string()).unwrap_or_default();
+                            self.compat_tools =
+                                config_vdf::read_compat_tools(&ct_path.display().to_string())
+                                    .unwrap_or_default();
                         }
                         ui.memory_mut(|mem| mem.open_popup(popup_id));
                     }
@@ -357,9 +359,9 @@ impl eframe::App for EguiApp {
                         profile.locks = Some(locks.clone());
                         if !self.default_launch_options.trim().is_empty() {
                             for (appid, launch_options) in self.all_launch_options.iter_mut() {
-                                if (launch_options.is_empty()
-                                    && !locks.contains(&appid.clone().to_string()))
-                                    || launch_options == &previous_default_launch_options
+                                if !locks.contains(&appid.clone().to_string())
+                                    && (launch_options.is_empty()
+                                        || launch_options == &previous_default_launch_options)
                                 {
                                     *launch_options = self.default_launch_options.clone();
                                 }
